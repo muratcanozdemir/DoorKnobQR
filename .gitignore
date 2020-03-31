@@ -1,0 +1,5 @@
+src/__pycache__/*.pyc
+.vscode/
+qrenv/
+.DS_Store
+data/.DS_Store
