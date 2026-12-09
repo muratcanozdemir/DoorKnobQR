@@ -8,3 +8,6 @@ checkins.csv
 .ruff_cache/
 .vscode/
 .DS_Store
+
+# Local settings with credentials
+conf/config.ini
