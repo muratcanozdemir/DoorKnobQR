@@ -1,5 +1,10 @@
-src/__pycache__/*.pyc
-.vscode/
+__pycache__/
+*.egg-info/
+.venv/
 qrenv/
+.env
+checkins.csv
+.pytest_cache/
+.ruff_cache/
+.vscode/
 .DS_Store
-data/.DS_Store
