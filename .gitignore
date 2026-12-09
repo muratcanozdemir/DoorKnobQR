@@ -11,3 +11,4 @@ checkins.csv
 
 # Local settings with credentials
 conf/config.ini
+.hallmark/

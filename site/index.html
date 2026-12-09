@@ -4,33 +4,52 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>DoorKnobQR (test build)</title>
-    <style>
-        :root { color-scheme: light dark; }
-        body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 1rem; }
-        canvas { width: 100%; height: auto; }
-        canvas:not(.live) { display: none; }
-        td, th { text-align: left; padding: 0.25rem 0.75rem 0.25rem 0; overflow-wrap: anywhere; }
-        button, .file { margin: 0 0.5rem 0.5rem 0; }
-    </style>
+    <meta name="description" content="Scan QR codes at the door with your browser's camera and keep a check-in list on this device.">
+    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>DoorKnobQR</h1>
-    <p>Test build. It runs entirely in your browser: nothing is uploaded, and check-ins are
-       stored only on this device.</p>
+    <header class="bar">
+        <div class="container">
+            <h1>DoorKnobQR</h1>
+            <p class="note">Test build. It runs entirely in your browser: nothing is uploaded, and check-ins are
+               stored only on this device.</p>
+        </div>
+    </header>
 
-    <button id="start">Start camera</button>
-    <button id="stop" disabled>Stop camera</button>
-    <label class="file">or scan a picture: <input id="file" type="file" accept="image/*"></label>
-    <p id="status" role="status"></p>
-    <canvas id="view"></canvas>
+    <main class="container">
+        <section class="panel" aria-label="Scanner">
+            <div class="finder">
+                <span class="corner" aria-hidden="true"></span><span class="corner" aria-hidden="true"></span>
+                <span class="corner" aria-hidden="true"></span><span class="corner" aria-hidden="true"></span>
+                <p class="idle">Camera is off</p>
+                <canvas id="view" role="img" aria-label="Camera view or scanned picture"></canvas>
+            </div>
+            <div class="actions">
+                <button class="btn btn--primary" id="start" type="button">Start camera</button>
+                <button class="btn" id="stop" type="button" disabled>Stop camera</button>
+                <label class="btn">Scan a picture<input class="visually-hidden" id="file" type="file" accept="image/*"></label>
+            </div>
+            <p id="status" role="status"></p>
+        </section>
 
-    <h2>Check-ins</h2>
-    <button id="download">Download CSV</button>
-    <button id="clear">Clear</button>
-    <table>
-        <thead><tr><th>Time</th><th>Code</th></tr></thead>
-        <tbody id="log"></tbody>
-    </table>
+        <section class="panel" aria-labelledby="record">
+            <div class="record__head">
+                <h2 id="record">Check-ins</h2>
+                <div class="record__tools">
+                    <button class="btn" id="download" type="button">Download CSV</button>
+                    <button class="btn" id="clear" type="button">Clear</button>
+                </div>
+            </div>
+            <div class="record__body">
+                <table>
+                    <thead><tr><th scope="col">Time</th><th scope="col">Code</th></tr></thead>
+                    <tbody id="log"></tbody>
+                </table>
+                <p class="empty">No check-ins yet. Start the camera or scan a picture.</p>
+            </div>
+        </section>
+    </main>
 
     <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"
             integrity="sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx"
